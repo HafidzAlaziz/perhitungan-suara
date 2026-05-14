@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Perhitungan Suara</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header>
+            <div class="header-left">
+                <img src="image.png" alt="Logo" class="logo">
+                <div class="header-text">
+                    <h1>Live Perhitungan Suara</h1>
+                    <p>Pemilihan BEM STIMIK Tazkia</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="stat-box total-box">
+                    <div>
+                        <h3>Total Suara Masuk</h3>
+                        <div class="counter" id="total-suara">0</div>
+                    </div>
+                </div>
+                <button class="btn-reset" onclick="resetVotes()">Reset Data</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Top Row: Cards -->
+            <div class="candidates-grid">
+                <!-- Paslon 01 -->
+                <div class="candidate-card" id="card-01">
+                    <div class="card-header">
+                        <h2>Paslon 01</h2>
+                    </div>
+                    <div class="vote-count" id="count-01">0</div>
+                    <div class="percentage" id="perc-01">0%</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-minus" onclick="updateVote('01', -1)">-</button>
+                        <button class="btn btn-plus" onclick="updateVote('01', 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Paslon 02 -->
+                <div class="candidate-card" id="card-02">
+                    <div class="card-header">
+                        <h2>Paslon 02</h2>
+                    </div>
+                    <div class="vote-count" id="count-02">0</div>
+                    <div class="percentage" id="perc-02">0%</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-minus" onclick="updateVote('02', -1)">-</button>
+                        <button class="btn btn-plus" onclick="updateVote('02', 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Paslon 03 -->
+                <div class="candidate-card" id="card-03">
+                    <div class="card-header">
+                        <h2>Paslon 03</h2>
+                    </div>
+                    <div class="vote-count" id="count-03">0</div>
+                    <div class="percentage" id="perc-03">0%</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-minus" onclick="updateVote('03', -1)">-</button>
+                        <button class="btn btn-plus" onclick="updateVote('03', 1)">+</button>
+                    </div>
+                </div>
+
+                <!-- Golput -->
+                <div class="candidate-card golput-card" id="card-golput">
+                    <div class="card-header">
+                        <h2>Golput</h2>
+                    </div>
+                    <div class="vote-count" id="count-golput">0</div>
+                    <div class="percentage" id="perc-golput">0%</div>
+                    <div class="action-buttons">
+                        <button class="btn btn-minus" onclick="updateVote('golput', -1)">-</button>
+                        <button class="btn btn-plus" onclick="updateVote('golput', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Chart -->
+            <div class="chart-box">
+                <canvas id="voteChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
